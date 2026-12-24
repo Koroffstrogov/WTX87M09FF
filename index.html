@@ -617,7 +617,7 @@ const B=BABYLON,V=(...a)=>new B.Vector3(...a),pi=Math.PI,tau=2*pi,sin=Math.sin,c
 const airflow=(()=>{
  const lab=$('airLab'),ns='http://www.w3.org/2000/svg',hot='#ffb65e',cool='#60cfff',wet='#df9fff',grey='#98adbf';
  const stops=[
- ['Turbine',hot,'Elle met l’air en mouvement','La roue aspire l’air réchauffé au centre et le refoule par sa périphérie. Le conduit arrière le dirige vers le tambour.',613,456],
+ ['Turbine',hot,'Elle met l’air en mouvement','La roue aspire l’air réchauffé au centre et le refoule par sa périphérie. Le conduit arrière le dirige vers le tambour.',596,456],
  ['Tambour',wet,'L’eau du linge s’évapore','L’air chaud traverse le linge de l’arrière vers le hublot. Il emporte de la vapeur d’eau et se refroidit en chemin.',333,138],
  ['AutoClean',wet,'Les peluches sont retenues','L’air humide descend à l’avant. Sur ce Bosch, les peluches sont recueillies dans le socle. Il n’y a pas de filtre de porte.',181,389],
  ['Évaporateur',cool,'Côté froid de la pompe à chaleur','L’air humide se refroidit au contact des ailettes. Une partie de la vapeur se transforme en gouttes et rejoint le bac inférieur. Le fluide frigorigène récupère de la chaleur.',285,459],
@@ -671,7 +671,7 @@ const airflow=(()=>{
  function measure(){
   len=0;paths.forEach(p=>{p.start=len;p.l=p.line.getTotalLength();len+=p.l})
  }
- const arrows=Array.from({length:Math.round(len/57)},()=>el($('aFlows'),'path',{d:'M-11 -9L10 0 -11 9 -5 0Z',stroke:'#0b1521','stroke-width':1.4,'stroke-linejoin':'round'}));
+ const arrows=Array.from({length:32},()=>el($('aFlows'),'path',{d:'M-11 -9L10 0 -11 9 -5 0Z',stroke:'#0b1521','stroke-width':1.4,'stroke-linejoin':'round'}));
  const tracer=el($('aFlows'),'g',{});el(tracer,'circle',{r:16,fill:'#fff',opacity:.25});el(tracer,'circle',{r:9,fill:'white',stroke:'#0e2031','stroke-width':3});
  const drops=Array.from($('aWater').querySelectorAll('use'));
  function at(t){const s=(t%1)*len,p=paths.find(p=>p.start+p.l>s)||paths[0],d=s-p.start;return [p,p.base.getPointAtLength(d),p.base.getPointAtLength(Math.min(p.l,d+1)),p.base.getPointAtLength(Math.max(0,d-1))]}
