@@ -327,12 +327,136 @@ header button{width:30px;padding:4px}header .row{gap:4px}
 #airLab .aCases button:hover,#airLab .airMode button:hover{background:#20394b}
 #airLab .aHeadHint{color:#b4c7d9;font-size:13px}
 @media(max-width:720px){.aHeadHint{display:none}}
+
+#frScene{position:relative;min-height:0;flex:1;background:radial-gradient(#9fbcd51b .9px,transparent 1px) 0 0/19px 19px}
+#frDiagram,#fr3,#frLabels{position:absolute;inset:0;width:100%;height:100%}
+#frLabels{z-index:3;pointer-events:none}
+#frHome{position:absolute;bottom:10px;right:13px;z-index:4}
+#frPins g{cursor:pointer}
+#frPins g:hover circle{stroke:white}
+.frLegend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 30px;padding:12px 0 20px;font-size:14px}
+.frLegend span{display:inline-flex;align-items:center;gap:8px}
+.frLegend i{width:26px;height:7px;border-radius:4px;background:linear-gradient(to right,#64caff 50%,#60e7c7 50%)}
+.frLegend span+span i{background:linear-gradient(to right,#ff846d 50%,#ffbf63 50%)}
+#frSteps{display:grid;gap:6px}
+#airLab #frSteps button{justify-content:flex-start;padding:8px 10px;gap:11px;background:#172634;border:1px solid #293d50;color:#e5f0f7;font-size:15px}
+#frSteps span{display:grid;place-items:center;min-width:28px;height:28px;border:1px solid var(--tone);border-radius:50%;color:var(--tone)}
+#airLab #frSteps button:hover,#airLab #frSteps button[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#111d29)}
+#frSteps button[aria-pressed=true] span{background:var(--tone);color:#142536}
+#frText{margin:17px 0 12px;border-left:3px solid var(--frCol);border-radius:0 10px 10px 0;background:#192d3e;padding:14px}
+#frTitle{color:var(--frCol);font-size:16px}
+#frState{margin:10px 0 15px}
+#frState div{padding:9px 0;display:flex;align-items:center;justify-content:space-between;gap:9px;border-bottom:1px solid #304252;font-size:14px}
+#frState span{color:#a7bfd2}
+#frState b{text-align:right;font-weight:600}
+#frAll{width:100%}
+#frPanel #frNote{margin-top:14px;font-size:14px}
+#frPlay{background:#78ebce;color:#0c2229;font-weight:650;min-width:88px}
+#frRate{min-width:55px}
+#frCompare{margin-left:auto}
+#frCompare:before{content:'Afficher l’air';font-size:14px}
+#airLab #frCompare{font-size:0;gap:0}
+#frCompare[aria-pressed=true]:before{content:'Masquer l’air'}
+#airLab .frSwitch button{min-width:66px}
+#airLab .airHead{gap:12px}
+#airLab #aHint{display:none}
+@media(max-width:980px){#airLab .airHead{padding-inline:13px}#airLab .airMode button{min-width:45px;padding-inline:8px}}
+@media(max-width:800px){
+#frScene{height:clamp(240px,73vw,55dvh)}
+#airLab .airHead{flex-wrap:wrap;gap:7px;padding:8px 10px;flex-shrink:0}
+#airLab .frSwitch{order:4;flex:1 0 100%;max-width:none;padding:2px}
+#airLab .frSwitch button{min-height:30px;font-size:14px}
+#airLab .airHead button{padding-inline:6px}
+#frSteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+#airLab #frSteps button{font-size:13px;gap:5px;padding:5px}
+#frSteps span{min-width:22px;height:22px;font-size:12px}
+.frLegend{font-size:12px;gap:6px 12px;padding:4px 0 11px}
+.frLegend i{width:18px}
+#frText{margin:10px 0;padding:10px 11px}
+#airLab #frGrid .aTransport{justify-content:space-between;padding-inline:9px;gap:4px}
+#airLab #frGrid .aTransport button{padding:6px 8px;font-size:13px;gap:4px}
+#frGrid #frPlay{min-width:68px}#frRate{min-width:43px}
+#airLab #frGrid #frCompare{font-size:13px;margin:0}#frCompare:before,#frCompare[aria-pressed=true]:before{content:none}
+}
+@media(max-height:500px) and (orientation:landscape){#frScene{height:auto}.frLegend{display:none}#airLab .frSwitch{flex:0;order:0}}
+
+#airLab .frSwitch button{flex:1 0 auto}
+#airLab .frSwitch{flex-shrink:0}
+#airLab #frGrid .frLegend{color:#c3d6e5}
+@media(min-width:801px) and (max-width:980px){#airLab .airBrand svg{display:none}#airLab .airHead{gap:7px}#airLab .airHead button{padding-inline:7px}}
+@media(max-height:500px) and (orientation:landscape) and (max-width:800px){#airLab .frSwitch{flex:1 0 100%;order:4}#frGrid .aTransport{padding:3px 4px}}
 </style></head>
 <body>
 <section id="airLab" hidden aria-label="Circuit de l’air">
-<div class="airHead"><div class="airBrand"><svg width="35" height="35" viewBox="0 0 40 40"><g fill="none" stroke="#77eed3" stroke-width="2.6" stroke-linecap="round"><path d="M5 14h17a5 5 0 1 0-5-5M4 20h27a4 4 0 1 0-4-4M7 26h15a5 5 0 1 1-5 5"/></g></svg><div><h1>Circuit de l’air</h1><span>Bosch WTX87M09FF/03</span></div></div>
-<span id="aHint" class="aHeadHint" hidden>Coupe animée · 3D disponible avec WebGL</span><div class="airMode"><button id="aPlan" aria-pressed="true">Coupe</button><button id="aModel" aria-pressed="false">3D</button></div><button id="aClose">Retour à l’atelier</button></div>
-<div class="airGrid">
+<div class="airHead"><div class="airBrand"><svg width="35" height="35" viewBox="0 0 40 40"><g fill="none" stroke="#77eed3" stroke-width="2.6" stroke-linecap="round"><path d="M5 14h17a5 5 0 1 0-5-5M4 20h27a4 4 0 1 0-4-4M7 26h15a5 5 0 1 1-5 5"/></g></svg><div><h1 id="airHeading">Circuit de l’air</h1><span>Bosch WTX87M09FF/03</span></div></div>
+<nav class="airMode frSwitch" aria-label="Circuit à observer"><button id="toAir" aria-pressed="true">Air</button><button id="toFluid" aria-pressed="false">Fluide frigorigène</button></nav><span id="aHint"  class="aHeadHint" hidden>Coupe animée · 3D disponible avec WebGL</span><div class="airMode"><button id="aPlan" aria-pressed="true">Coupe</button><button id="aModel" aria-pressed="false">3D</button></div><button id="aClose">Retour à l’atelier</button></div>
+<div id="frGrid" class="airGrid" hidden>
+<div class="airL">
+<div id="frScene">
+<svg id="frDiagram" viewBox="0 0 900 650" role="img" aria-label="Circuit fermé du R290. La vapeur est comprimée en haut, se liquéfie à droite, se détend en bas et s’évapore à gauche.">
+<defs>
+<linearGradient id="frSteel"><stop stop-color="#213447"/><stop offset=".18" stop-color="#6f8594"/><stop offset=".36" stop-color="#344b60"/><stop offset=".86" stop-color="#172638"/><stop offset="1" stop-color="#536c7d"/></linearGradient>
+<linearGradient id="frFin" x2="0" y2="1"><stop stop-color="#acbac9"/><stop offset=".12" stop-color="#41576a"/><stop offset=".9" stop-color="#263749"/><stop offset="1" stop-color="#859eb1"/></linearGradient>
+<linearGradient id="frWind"><stop stop-color="#d19aff"/><stop offset=".37" stop-color="#68ceff"/><stop offset=".61" stop-color="#68ceff"/><stop offset="1" stop-color="#ffbf6e"/></linearGradient>
+<linearGradient id="frBottle"><stop stop-color="#94f0e2"/><stop offset=".49" stop-color="#79aeae"/><stop offset=".50" stop-color="#dc835a"/><stop offset="1" stop-color="#ff8676"/></linearGradient>
+<pattern id="frFins" width="13" height="220" patternUnits="userSpaceOnUse" y="214"><rect width="8" height="220" fill="url(#frFin)"/></pattern>
+</defs>
+<g fill="#eaf4fb" font-size="23" font-weight="650" text-anchor="middle">
+<text x="450" y="41">Compresseur</text><text x="450" y="625">Détendeur</text>
+<text x="225" y="194">Évaporateur</text><text x="695" y="194">Condenseur</text></g>
+<g fill="#142434" stroke="#688196" stroke-width="2">
+<rect x="57" y="213" width="265" height="225" rx="14"/><rect x="578" y="213" width="265" height="225" rx="14"/></g>
+<g fill="url(#frFins)" opacity=".75"><rect x="66" y="219" width="247" height="212" rx="8"/><rect x="587" y="219" width="247" height="212" rx="8"/></g>
+<g id="frAir">
+<path d="M22 325H876" stroke="url(#frWind)" stroke-width="41" opacity=".23"/>
+<g id="frAirArrows"></g>
+<g font-size="18" font-weight="600" text-anchor="middle">
+<text x="450" y="256" fill="#b9d1e5" letter-spacing="3">AIR DU TAMBOUR</text>
+<text x="450" y="292" fill="#8cd6ff">Refroidi et séché</text>
+<text x="450" y="382" fill="#ffc47f">Puis réchauffé</text>
+<text x="229" y="486" fill="#a2ddee">Chaleur absorbée</text>
+<text x="673" y="486" fill="#ffb797">Chaleur cédée</text></g>
+<g id="frDrops" fill="#54c5ff"></g>
+</g>
+<g id="frTubes"></g>
+<g id="frMotor">
+<rect x="380" y="155" width="140" height="10" rx="4" fill="#718798"/>
+<rect x="390" y="59" width="120" height="101" rx="30" fill="url(#frSteel)" stroke="#94a7ba" stroke-width="2"/>
+<rect x="401" y="72" width="98" height="76" rx="22" fill="#0b1c2a" stroke="#758a9e" stroke-width="2"/>
+<path d="M411 110H491" stroke="url(#frBottle)" stroke-width="50" opacity=".22"/>
+<path d="M411 81L489 98V122L411 139Z" fill="url(#frBottle)" opacity=".68" stroke="#cfebf3" stroke-width="1.5"/>
+<g id="frPush" fill="#f1ffff"></g>
+<path d="M450 62V52" stroke="#c3d7e7" stroke-width="3"/>
+</g>
+<g id="frRestrict">
+<rect x="384" y="507" width="132" height="74" rx="15" fill="#0f2030" stroke="#7e98ab" stroke-width="2"/>
+<path d="M394 516H506V525L460 540H440L394 525ZM394 572H506V563L460 548H440L394 563Z" fill="url(#frSteel)" stroke="#bfd3df" stroke-width="1.7"/>
+<path d="M503 543H453" stroke="#ffbf60" stroke-width="4"/><path d="M453 544H395" stroke="#5dccff" stroke-width="4"/>
+<g id="frFlash" fill="#c6f7ff"></g>
+</g>
+<g text-anchor="middle" font-weight="600" font-size="19">
+<text x="263" y="79" fill="#6fe3ce">Vapeur · BP</text><text x="638" y="79" fill="#ff9880">Vapeur · HP</text>
+<text x="640" y="592" fill="#ffc56c">Liquide · HP</text><text x="252" y="592" fill="#75ceff">Mélange · BP</text>
+</g>
+<g id="frPins"></g>
+<g id="frPoint"><circle r="19" fill="#fff" opacity=".24"/><circle r="9" stroke="#0a1c2a" stroke-width="3" fill="white"/></g>
+</svg>
+<div id="fr3" hidden><svg id="frLabels"></svg><button id="frHome">Recentrer</button></div>
+</div>
+<div class="frLegend"><span><i></i>BP · Basse pression</span><span><i></i>HP · Haute pression</span></div>
+<div class="aTransport"><button id="frPlay"></button><button id="frRate">1×</button><button id="frFollow">Suivre le fluide</button><button id="frCompare" aria-pressed="true">Air</button></div>
+</div>
+<div class="airR" id="frPanel">
+<div class="aKicker">Pompe à chaleur · R290</div><h2>Le cycle du fluide</h2>
+<nav id="frSteps" aria-label="Organes de la pompe à chaleur"></nav>
+<div id="frText"><strong id="frTitle"></strong><p id="frWhat"></p></div>
+<div id="frState"></div>
+<button id="frAll">Voir toute la boucle</button>
+<p id="frNote">Le fluide reste dans les tubes. L’air passe entre les ailettes. Seule la chaleur traverse leur paroi.</p>
+<details><summary>Repères et limites</summary><p>Le compresseur reçoit du travail électrique via son moteur. En régime stable, la chaleur rendue au condenseur correspond à la chaleur captée à l’évaporateur plus le travail transmis au fluide.</p><p>Le schéma déplie le circuit pour expliquer ses fonctions. Tracé, dimensions, type de détendeur et mécanisme interne du compresseur ne sont pas confirmés pour le /03. Les couleurs indiquent des états typiques, sans mesure de température ni de pression.</p><p>Le R290 est inflammable. N’ouvre pas le circuit frigorifique.</p>
+<a target="_blank" rel="noopener" href="https://media3.bosch-home.com/Documents/9001786692_A.pdf#page=9">Notice Bosch</a> · <a target="_blank" rel="noopener" href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/techniques/6148/6148-cours-pompe-chaleur.pdf#page=14">Cycle frigorifique · Éduscol</a></details>
+</div></div>
+<div class="airGrid" id="originalAir">
 <div class="airL"><div id="aScene">
 <svg id="aPlanSvg" viewBox="0 0 850 688" aria-label="Coupe latérale simplifiée, hublot à gauche et turbine à droite" role="img">
 <defs>
@@ -389,7 +513,7 @@ header button{width:30px;padding:4px}header .row{gap:4px}
 <div class="app">
 <header>
 <div class="row brand"><div class="logomark" data-i="logo"></div><div><h1>Cinématique du tambour</h1><div class="mobileModel" style="display:none">Bosch · WTX87M09FF/03</div></div><div class="model"><strong>BOSCH &nbsp; Série 8 &nbsp; </strong><span class="mono">WTX87M09FF/03</span></div></div>
-<div class="row"><button id="openAir" title="Circuit de l’air" aria-label="Circuit de l’air" data-i="wind"><span class="desk">Air</span></button><button id="showPlate" title="Fiche illustrée du carter" aria-label="Fiche illustrée du carter" data-i="atlas"><span class="desk">Fiche</span></button><button id="pickphoto" title="Comparer avec une photo locale" aria-label="Comparer avec une photo" data-i="photo"><span class="desk">Comparer une photo</span></button><button id="about" data-i="book" title="Guide et sources" aria-label="Guide et sources"><span class="desk">Guide et sources</span></button></div></header>
+<div class="row"><button id="openAir" title="Circuits de l’air et du fluide frigorigène" aria-label="Circuits de l’air et du fluide frigorigène" data-i="wind"><span class="desk">Air</span></button><button id="showPlate" title="Fiche illustrée du carter" aria-label="Fiche illustrée du carter" data-i="atlas"><span class="desk">Fiche</span></button><button id="pickphoto" title="Comparer avec une photo locale" aria-label="Comparer avec une photo" data-i="photo"><span class="desk">Comparer une photo</span></button><button id="about" data-i="book" title="Guide et sources" aria-label="Guide et sources"><span class="desk">Guide et sources</span></button></div></header>
 <main><section id="viewer"><div id="view">
 <canvas id="cv" tabindex="0" aria-label="Maquette 3D du sèche-linge. Glisser pour tourner, molette pour zoomer."></canvas><div id="pins"></div>
 <div class="overlay top"><nav class="seg" id="views" aria-label="Points de vue">
@@ -466,7 +590,7 @@ header button{width:30px;padding:4px}header .row{gap:4px}
 <dialog id="plate" aria-labelledby="plateTitle">
  <div class="plateBar">
   <div><span class="cap">Bosch · WTX87M09FF/03</span><h2 id="plateTitle">Carter et turbine</h2></div>
-  <div class="plateActions"><button id="airAlt">Circuit de l’air</button><button id="printPlate">Imprimer</button><button id="endPlate">Retour en 3D</button></div>
+  <div class="plateActions"><button id="airAlt">Air et fluide</button><button id="printPlate">Imprimer</button><button id="endPlate">Retour en 3D</button></div>
  </div>
  <p id="noGpu">WebGL est indisponible sur ce navigateur. Les vues fixes restent accessibles. Pour manipuler la maquette et lancer les animations, utilise un navigateur avec WebGL activé.</p>
  <div class="platePage">
@@ -487,7 +611,7 @@ header button{width:30px;padding:4px}header .row{gap:4px}
  <details class="plSources"><summary>Origine des repères</summary><p>Le contour et les vis visibles reprennent les photos du sèche-linge. Le conduit et le joint sont estimés à partir d’un modèle voisin. Les vues proviennent de la maquette 3D.</p><div id="plLinks"></div></details>
 </dialog>
 <dialog id="guide"><div class="spread"><h2>Guide de l’atelier</h2><button class="icon" id="dismiss" data-i="close" aria-label="Fermer"></button></div>
-<h3>Circuit de l’air</h3><p>Ouvre « Air » dans la barre du haut. « Suivre l’air » fait parcourir la boucle à un point blanc. Passe en 3D pour orienter le tambour et situer les échangeurs. La coupe reste disponible sans WebGL.</p><h3>Carter et turbine</h3>
+<h3>Circuit de l’air</h3><p>Ouvre « Air » dans la barre du haut. « Suivre l’air » fait parcourir la boucle à un point blanc. Passe en 3D pour orienter le tambour et situer les échangeurs. Dans « Fluide frigorigène », suis le R290 ou sélectionne un organe pour lire son rôle. Les deux coupes animées restent disponibles sans WebGL.</p><h3>Carter et turbine</h3>
 <p>Dans « Carter », lance la lecture ou sélectionne une étape pour la voir à l’arrêt. Glisse pour examiner un détail. « Recentrer » reprend le cadrage animé. Le bouton de repères affiche ou masque les légendes. Les exemples « Objet », « Fissure » et « Frottement » sont fictifs.</p>
 <p>Les repères turquoise correspondent à douze têtes visibles sur les photos. L’encoche basse reste incertaine. La vis orange, fixe pendant l’essai manuel, est modélisée dans le carter. Aucun ordre de dépose ni nombre total de vis n’est validé ici. Les vis sortent ensemble et le carter se retourne pour rendre ses deux faces visibles dans l’animation.</p>
 <p>Les éclatés du WTX87M09FF/03 distinguent le capot 0204, la paroi 0209 et la turbine 0507. Le joint 0205 et le conduit 0206 sont figurés par analogie avec l’éclaté du WTX88RH9GB/03 et la pièce 00770553. Formes, ajustements, trajectoires et jeux sont estimés. Les photos personnelles ne sont pas incluses.</p>
@@ -614,6 +738,104 @@ $('sources').innerHTML='<div class="row small">'+[['Éclatés du /03','https://w
 let lesson=null;
 const B=BABYLON,V=(...a)=>new B.Vector3(...a),pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos,rad=pi/180,clamp=(x,l,h)=>Math.max(l,Math.min(x,h)),mod=(x,m)=>((x%m)+m)%m;
 // Circuit d'air. Les longueurs et les vitesses sont pédagogiques.
+const refrigerant=(()=>{
+ const lab=$('airLab'),panel=$('frGrid'),colors=['#ff846d','#ffbf63','#64caff','#60e7c7'];
+ const data=[
+ ['Compresseur','Il comprime la vapeur','Un moteur électrique entraîne le compresseur. La vapeur entre à basse pression. En la comprimant, le compresseur élève sa pression et sa température. Elle reste gazeuse.','Vapeur très chaude','Haute pression','Augmente'],
+ ['Condenseur','Le fluide chauffe l’air','La vapeur chaude cède sa chaleur à l’air déjà déshumidifié. Elle refroidit puis se liquéfie à haute pression. L’air réchauffé repart vers le tambour.','Liquide','Haute pression','Baisse puis palier'],
+ ['Détendeur','La pression chute','Le liquide traverse un passage étroit. Sa pression baisse et une partie se vaporise aussitôt. Cette vaporisation refroidit le mélange qui arrive à l’évaporateur.','Liquide et vapeur','Basse pression','Chute'],
+ ['Évaporateur','Le fluide capte de la chaleur','Le fluide froid absorbe de la chaleur et finit de se vaporiser. Sur les ailettes, l’eau de l’air humide se condense en gouttes. Seule la vapeur de R290 retourne au compresseur.','Vapeur','Basse pression','Palier puis réchauffement'],
+ ['Cycle','Deux circuits, un échange de chaleur','Le R290 récupère de la chaleur à gauche et la rend à droite. Le compresseur augmente la pression. Le détendeur la fait chuter. Suis le point blanc pour parcourir les quatre étapes.']
+ ];
+ const flow=[
+ 'M450 110 H760 Q790 110 790 140 V228 Q790 245 773 245 H636 Q615 245 615 266 Q615 287 636 287 H783 Q804 287 804 308 V325',
+ 'M804 325 V342 Q804 363 783 363 H636 Q615 363 615 384 Q615 405 636 405 H773 Q790 405 790 422 V515 Q790 544 761 544 H450',
+ 'M450 544 H139 Q110 544 110 515 V422 Q110 405 127 405 H264 Q285 405 285 384 Q285 363 264 363 H117 Q96 363 96 342 V325',
+ 'M96 325 V308 Q96 287 117 287 H264 Q285 287 285 266 Q285 245 264 245 H127 Q110 245 110 228 V140 Q110 110 140 110 H450'
+ ];
+ function svg(p,tag,a){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e}
+ let visible=false,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,follow=false,air=true,time=0,speed=1,selected=4,backend=null,spatial=false,clock=0,raf;
+ const active=(e,v)=>e.setAttribute('aria-pressed',String(v)),xy=(e,x,y,r=0)=>e.setAttribute('transform','translate('+x+' '+y+') rotate('+r+')');
+ const nodes=[],buttons=[],lines=[],groups=[],lengths=[];
+ const arrow=(p,c,d='M-10 -9L10 0 -10 9 -5 0Z')=>svg(p,'path',{d,fill:c,stroke:'#0b1722','stroke-width':1.7,'stroke-linejoin':'round'});
+ const wind=Array.from({length:15},()=>arrow($('frAirArrows'),'white','M-7 -8L5 0 -7 8 -1 8 11 0 -1 -8Z'));
+ const drops=Array.from({length:3},()=>svg($('frDrops'),'path',{d:'M0 -9Q-14 9 0 9Q14 9 0 -9'}));
+ const push=Array.from({length:4},()=>svg($('frPush'),'path',{d:'M-5 -7L2 0 -5 7',stroke:'#fff','stroke-width':3,fill:'none'}));
+ const bubbles=Array.from({length:6},()=>svg($('frFlash'),'circle',{r:3}));
+ function pin(p,i,x,y,r){
+  const g=svg(p,'g',{});xy(g,x,y);svg(g,'circle',{r,stroke:colors[i],fill:'#112335','stroke-width':2.4});
+  svg(g,'text',{'font-size':r*1.16,fill:colors[i],'text-anchor':'middle',y:r*.39,'font-weight':700}).textContent=i+1;return g
+ }
+ flow.forEach((d,i)=>{
+  const c=colors[i],g=svg($('frTubes'),'g',{});groups.push(g);
+  const a={d,fill:'none','stroke-linejoin':'round'};
+  svg(g,'path',{...a,stroke:'#081322','stroke-width':24});
+  svg(g,'path',{...a,stroke:c,'stroke-width':19,opacity:.63});
+  lines.push(svg(g,'path',{...a,stroke:'#122634','stroke-width':12}));
+  const pt=[[334,32],[582,186],[345,616],[67,186]][i],n=pin($('frPins'),i,...pt,18);nodes.push(n);n.onclick=()=>pick(i);
+  const b=document.createElement('button');b.style.setProperty('--tone',c);b.innerHTML='<span>'+(i+1)+'</span>'+data[i][0];b.onclick=()=>pick(i);$('frSteps').append(b);buttons.push(b)
+ });
+ const arrows=Array.from({length:48},()=>arrow($('frTubes'),'white'));
+ function choose(i,force=false){
+  if(i===selected&&!force)return;selected=i;
+  const item=data[i];lab.style.setProperty('--frCol',colors[i]||'#7bedd2');
+  $('frTitle').textContent=item[1];$('frWhat').textContent=item[2];
+  $('frState').innerHTML=(i===4?[['Côté froid','Évaporation du R290'],['Côté chaud','Condensation du R290']]:[['En sortie',item[3]],['Pression',item[4]],['Température',item[5]]]).map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('');
+  buttons.forEach((b,k)=>{active(b,k===i);nodes[k].firstChild.setAttribute('fill',k===i?colors[k]:'#112335');nodes[k].lastChild.setAttribute('fill',k===i?'#0c1928':colors[k]);groups[k].setAttribute('opacity',i===4||i===k?1:.54)});
+  active($('frAll'),i===4);
+ }
+ function pick(i){follow=false;choose(i);sync()}
+ function point(t){
+  const f=(t%1)*4,i=Math.floor(f),p=lines[i],l=lengths[i],s=l*(f-i);
+  return [i,p.getPointAtLength(s),p.getPointAtLength(Math.min(l,s+2)),p.getPointAtLength(Math.max(0,s-2))]
+ }
+ function render(){
+  const phase=time/24%1;
+  if(follow){const a=phase*4;choose(a<.50||a>3.94?0:a<1.94?1:a<2.50?2:3)}
+  if(spatial){backend.draw(phase,air,selected,follow);return}
+  arrows.forEach((e,j)=>{
+   const [i,a,b,c]=point(phase+j/arrows.length);xy(e,a.x,a.y,Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI);e.setAttribute('fill',colors[i]);e.setAttribute('opacity',selected===4||selected===i?1:.57)
+  });
+  const [,q]=point(phase);xy($('frPoint'),q.x,q.y);
+  push.forEach((p,j)=>{let u=(time*.68+j/4)%1;xy(p,411+Math.sqrt(u)*77,110);p.setAttribute('opacity',Math.min(1,u*7,(1-u)*7))});
+  bubbles.forEach((p,j)=>{let u=(time*.86+j/6)%1;xy(p,451-u*54,544+Math.sin(j*4)*u*13);p.setAttribute('r',1+u*3.5)});
+  wind.forEach((e,j)=>{let x=25+(time*83+j*56)%840;xy(e,x,325);e.setAttribute('fill',x<197?'#dfaafa':x<705?'#7cd6ff':'#ffb95b')});
+  drops.forEach((e,j)=>{let u=(time*.75+j/3)%1;xy(e,154+60*j,418+34*u);e.setAttribute('opacity',Math.min(1,u*5,(1-u)*5))})
+ }
+ function sync(){
+  active($('frFollow'),follow);$('frFollow').textContent=follow?'Quitter le suivi':'Suivre le fluide';
+  $('frPoint').setAttribute('visibility',follow?'visible':'hidden');$('frAir').setAttribute('visibility',air?'visible':'hidden');
+  active($('frCompare'),air);$('frCompare').setAttribute('aria-label',air?'Masquer l’air':'Afficher l’air');
+  $('frPlay').innerHTML=ic(running?'pause':'play',16)+(running?'Pause':'Lecture');$('frRate').textContent=speed===1?'1×':'0,5×';
+  if(visible)render()
+ }
+ function animate(now){
+  if(!visible)return;
+  if(running)time+=Math.max(0,Math.min(.1,(now-clock)/1000))*speed;
+  clock=now;if(spatial||running)render();raf=requestAnimationFrame(animate)
+ }
+ function toggle(){running=!running;sync()}
+ function mode(v){
+  if(spatial===v||v&&!backend)return;
+  spatial=v;$('frDiagram').style.display=v?'none':'';$('fr3').hidden=!v;
+  if(v)backend.enter(pin,colors);else backend.leave();
+  active($('aPlan'),!v);active($('aModel'),v);sync()
+ }
+ function show(v){
+  if(v===visible)return;
+  if(!v)mode(false);
+  visible=v;panel.hidden=!v;$('originalAir').hidden=v;lab.scrollTop=0;lab.classList.remove('simple');
+  $('airHeading').textContent=v?'Pompe à chaleur':'Circuit de l’air';active($('toFluid'),v);active($('toAir'),!v);
+  if(!v){cancelAnimationFrame(raf);return}
+  lines.forEach((e,i)=>lengths[i]=e.getTotalLength());choose(selected,true);sync();clock=performance.now();raf=requestAnimationFrame(animate);
+ }
+ $('frPlay').onclick=toggle;$('frRate').onclick=()=>{speed=speed===1?.5:1;sync()};
+ $('frCompare').onclick=()=>{air=!air;sync()};
+ $('frFollow').onclick=()=>{follow=!follow;if(follow){running=true;time=0}else choose(4);sync()};
+ $('frAll').onclick=()=>pick(4);$('frHome').onclick=()=>backend.home();
+ return {show,mode,toggle,get active(){return visible},get spatial(){return spatial},attach(b){backend=b}}
+})();
+
 const airflow=(()=>{
  const lab=$('airLab'),ns='http://www.w3.org/2000/svg',hot='#ffb65e',cool='#60cfff',wet='#df9fff',grey='#98adbf';
  const stops=[
@@ -693,6 +915,7 @@ const airflow=(()=>{
  }
  function tick(t){
   if(!on)return;
+  if(refrigerant.active){prev=t;raf=requestAnimationFrame(tick);return}
   if(play&&mode!==1)elapsed+=Math.min(.075,(t-prev)/1000)*rate;prev=t;
   if(model||play&&mode!==1)paint();
   raf=requestAnimationFrame(tick)
@@ -718,7 +941,12 @@ const airflow=(()=>{
   model=active;$('aPlanSvg').style.display=active?'none':'';$('aSpace').hidden=!active;
   if(active)bridge.enter(tracks,pin,paths.map(p=>[p.start/len,p.l/len]));else bridge.leave();sync()
  }
- $('aHome').onclick=()=>{bridge.home();paint()};$('aPlan').onclick=()=>view(false);$('aModel').onclick=()=>view(true);
+ $('aHome').onclick=()=>{bridge.home();paint()};$('aPlan').onclick=()=>refrigerant.active?refrigerant.mode(false):view(false);$('aModel').onclick=()=>refrigerant.active?refrigerant.mode(true):view(true);
+ function circuit(pac){
+  open();if(pac)view(false);refrigerant.show(pac);if(!pac)sync();
+  try{history.replaceState(null,'',location.href.split('#')[0]+(pac?'#pac':'#air'))}catch{}
+ }
+ $('toAir').onclick=()=>circuit(false);$('toFluid').onclick=()=>circuit(true);
  function open(){
   if(on)return;on=true;lab.hidden=false;document.body.classList.add('hasAir');measure();
   $('aModel').parentElement.hidden=!bridge;$('aHint').hidden=!!bridge;lab.scrollTop=0;
@@ -726,15 +954,15 @@ const airflow=(()=>{
   $('aClose').focus({preventScroll:true});select(choice,true);sync();prev=performance.now();raf=requestAnimationFrame(tick)
  }
  function close(){
-  if(!on)return;view(false);on=false;lab.hidden=true;cancelAnimationFrame(raf);document.body.classList.remove('hasAir');
+  if(!on)return;refrigerant.show(false);view(false);on=false;lab.hidden=true;cancelAnimationFrame(raf);document.body.classList.remove('hasAir');
   document.querySelector('.app').inert=false;$('plate').inert=false;
-  if(location.hash==='#air')try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+  if(['#air','#pac'].includes(location.hash))try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
   $(bridge?'openAir':'airAlt').focus({preventScroll:true})
  }
  $('openAir').onclick=$('airAlt').onclick=open;$('aClose').onclick=close;
- document.addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggle()}e.stopImmediatePropagation()},true);
- window.addEventListener('hashchange',()=>{if(location.hash==='#air')open();else close()});
- return {get active(){return on},get model(){return model},open,close,attach(x){bridge=x}}
+ document.addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();if(refrigerant.active)refrigerant.toggle();else toggle()}e.stopImmediatePropagation()},true);
+ window.addEventListener('hashchange',()=>{if(['#air','#pac'].includes(location.hash))circuit(location.hash==='#pac');else close()});
+ return {get active(){return on},get model(){return model||refrigerant.spatial},open,close,circuit,attach(x){bridge=x}}
 })();
 
 const plateReader=(()=>{
@@ -1941,6 +2169,79 @@ lesson=(()=>{
  return {get playing(){return playing},get time(){return at},get pose(){return lastK},enter,leave,ready,play,seek,step,paint,key,resetView,onResize}
 })();
 // Les flèches suivent des courbes dans le repère du sèche-linge.
+// Vue éclatée du circuit, sur la scène Babylon de l'atelier.
+refrigerant.attach((()=>{
+ const root=group('Pompe à chaleur · schéma');root.setEnabled(false);
+ let saved,paths,heads,tracker,airHeads,pins,shades,rendered=false;
+ const observer=new ResizeObserver(()=>{if(refrigerant.spatial)resize()});
+ function setup(pin,colors){
+  const n=parts.length,orig=[layer,tag];layer='fluid';tag=0;
+  shades=colors.map(c=>mat(c,0,4));const silver=mat('#94b2c4',.52),gun=mat('#43566a',.38),fins=mat('#8eb6cb',.28,0,.37);
+  const c0=[0,269,0],c1=[350,0,62],c2=[0,-259,0],c3=[-350,0,62];
+  // Le compresseur et la restriction sont séparés des échangeurs pour la lecture.
+  cyl(0,262,0,62,110,gun,root,'y');cyl(0,262,0,64,7,silver,root,'y');cyl(0,205,0,76,10,gun,root,'y');
+  sphere(0,315,0,61,gun,root).scaling.y=.48;
+  for(const s of [-1,1]){
+   cyl(s*45,-259,0,27,42,silver,root,'x');
+   cyl(s*18,-259,0,14,24,gun,root,'x');
+   const cx=s*244;
+   for(let j=-5;j<=5;j++)box(cx+j*19,0,13,4,236,108,fins,root);
+   for(const y of [-120,120])box(cx,y,13,213,7,111,silver,root)
+  }
+  const route=[
+   [c0,[117,269,0],[280,269,0],[331,253,10],[350,209,46],[350,145,62],[341,109,62],[300,100,62],[169,100,62],[141,96,62],[132,74,62],[142,48,62],[177,42,62],[310,42,62],[343,35,62],c1],
+   [c1,[343,-35,62],[310,-42,62],[177,-42,62],[142,-48,62],[132,-74,62],[141,-96,62],[169,-100,62],[300,-100,62],[341,-109,62],[350,-145,62],[350,-204,46],[331,-246,10],[280,-259,0],[117,-259,0],c2]
+  ];
+  const mirror=pt=>[-pt[0],-pt[1],pt[2]];
+  route.push(route[0].map(mirror),route[1].map(mirror));route[2][0]=c2;route[3][route[3].length-1]=c0;
+  paths=route.map((points,i)=>{
+   const path=B.Curve3.CreateCatmullRomSpline(points.map(a=>V(a[0],a[1],-a[2])),9,false).getPoints();
+   put(B.MeshBuilder.CreateTube('Tube de R290',{path,radius:8,tessellation:12},scene),0,0,0,mat(colors[i],.35),root);
+   return new B.Path3D(path)
+  });
+  const cone=(name,r,h)=>put(B.MeshBuilder.CreateCylinder(name,{diameterBottom:r,diameterTop:0,height:h,tessellation:18},scene),0,0,0,shades[0],root);
+  heads=Array.from({length:44},()=>cone('Sens du R290',30,29));
+  const wind=['#d6a0fa','#83d5ff','#ffbf62'].map(c=>mat(c,0,4));
+  airHeads=Array.from({length:15},()=>{const m=cone('Air entre les ailettes',24,28);m.rotation.z=-pi/2;return m});
+  tracker=sphere(0,0,0,15,mat('#ffffff',0,4),root);tracker.renderingGroupId=2;
+  pins=[[0,365,0],[243,153,25],[0,-309,0],[-243,153,25]].map((a,i)=>[V(...a),pin($('frLabels'),i,0,0,14)]);
+  parts.splice(n);[layer,tag]=orig;rendered=true;
+  const pos=t=>paths[Math.floor((t%1)*4)].getPointAt((t*4)%1);
+  function paint(t,air,chosen,follow){
+   heads.forEach((m,j)=>{
+    let f=(t+j/heads.length)%1,i=Math.floor(f*4),a=pos(f),u=pos(f+.002).subtract(a).normalize();
+    m.position.copyFrom(a);m.rotationQuaternion=B.Quaternion.FromUnitVectorsToRef(B.Axis.Y,u,m.rotationQuaternion||B.Quaternion.Identity());
+    m.material=shades[i];m.scaling.setAll(chosen===4||chosen===i?1.08:.79)
+   });
+   airHeads.forEach((m,j)=>{let x=-415+((t*2.7+j/airHeads.length)%1)*830;m.setEnabled(air);m.position.set(x,0,-22);m.material=wind[x< -235?0:x<235?1:2]});
+   tracker.setEnabled(follow);tracker.position.copyFrom(pos(t));scene.render();
+   const vp=new B.Viewport(0,0,canvas.clientWidth,canvas.clientHeight);
+   pins.forEach(([a,g],i)=>{
+    const p=B.Vector3.Project(a,B.Matrix.IdentityReadOnly,scene.getTransformMatrix(),vp);
+    g.setAttribute('transform','translate('+p.x+' '+p.y+')');g.setAttribute('opacity',p.z<0||p.z>1?0:1);
+    g.firstChild.setAttribute('fill',chosen===i?colors[i]:'#0d1d2c');g.lastChild.setAttribute('fill',chosen===i?'#122330':colors[i])
+   })
+  }
+  return paint
+ }
+ function home(){
+  resize();cam.target=V(0,22,0);cam.alpha=-1.24;cam.beta=1.27;
+  cam.radius=Math.min(4350,Math.max(871,1030*canvas.clientHeight/Math.max(1,canvas.clientWidth))/(2*Math.tan(cam.fov/2)));
+  cam.inertialAlphaOffset=cam.inertialBetaOffset=cam.inertialRadiusOffset=cam.inertialPanningX=cam.inertialPanningY=0
+ }
+ let draw;
+ return {home,enter(pin,colors){
+   if(!rendered)draw=setup(pin,colors);
+   saved={a:cam.alpha,b:cam.beta,t:cam.target.clone(),r:cam.radius,enabled:parts.map(m=>m.isEnabled(false)),shadow:shadow.isEnabled(false)};
+   parts.forEach(m=>m.setEnabled(false));shadow.setEnabled(false);root.setEnabled(true);
+   $('fr3').prepend(canvas);home();observer.observe($('fr3'))
+  },draw(...args){draw(...args)},leave(){
+   observer.disconnect();root.setEnabled(false);$('view').prepend(canvas);
+   parts.forEach((m,i)=>m.setEnabled(saved.enabled[i]));shadow.setEnabled(saved.shadow);cam.target=saved.t;cam.alpha=saved.a;cam.beta=saved.b;cam.radius=saved.r;
+   cam.inertialAlphaOffset=cam.inertialBetaOffset=cam.inertialRadiusOffset=cam.inertialPanningX=cam.inertialPanningY=0;resize()
+  }}
+})());
+
 airflow.attach((()=>{
  let saved,extra,route=[],heads=[],pins=[],dot,water=[],paths,rot,refresh3;
  const parent=group('Circuit aéraulique');parent.setEnabled(false);
@@ -2031,7 +2332,7 @@ $('showPlate').onclick=()=>{
 
 
 
-if(location.hash==='#air')airflow.open();
+if(location.hash==='#air'||location.hash==='#pac')airflow.circuit(location.hash==='#pac');
 </script>
 </body></html>
 
