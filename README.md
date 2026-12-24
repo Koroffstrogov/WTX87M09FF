@@ -1,6 +1,6 @@
-# Bosch WTX87M09FF/03 · Cinématique du tambour
+# Bosch WTX87M09FF/03 · Atelier 3D du sèche-linge
 
-Simulation 3D interactive en français, réalisée avec Babylon.js. Elle illustre la rotation du tambour, la transmission à deux courroies et l’accès à la turbine arrière, sans simuler le cycle de séchage.
+Simulation 3D interactive en français, réalisée avec Babylon.js. Elle illustre la rotation du tambour, la transmission à deux courroies et l’accès à la turbine arrière, ainsi que les échanges de chaleur et la circulation de l’air, sans simuler un programme complet.
 
 ## Utilisation
 
@@ -8,14 +8,17 @@ Simulation 3D interactive en français, réalisée avec Babylon.js. Elle illustr
 
 Télécharger [index.html](./index.html) avec le bouton **Download raw file** de GitHub, puis ouvrir le fichier dans un navigateur compatible WebGL. La simulation fonctionne hors ligne.
 
+- **Pièces · Ensemble · Ouvert** est la vue d’accueil. Les 21 fiches se filtrent par famille avec Mécanique, Séchage et PAC (pompe à chaleur). Choisis un repère ou une ligne du catalogue pour identifier une pièce. Les boutons « Cadrer » et « Isoler » permettent de l’observer en 3D.
+- **Socle** masque le tambour et la carrosserie. Les repères 13 à 18 montrent le groupe frigorifique, la filtration et la collecte d’eau. Les repères 19 à 21 détaillent le connecteur du moteur, le condensateur électrique et le faisceau du compresseur. Le tracé caché des fils est approximatif et ne décrit aucun brochage.
+- **Circuit d’air** et **Fluide frigorigène** sous les fiches ouvrent l’animation à l’étape correspondante. « Retour à l’atelier » conserve la sélection.
 - **[Fluide frigorigène](https://atelier-tambour-bosch.koroff.chatgpt.site/#pac)** — lance « Suivre le fluide » pour parcourir le circuit du R290. La coupe et la vue 3D montrent le compresseur, le condenseur, le détendeur et l’évaporateur. Tu peux masquer l’air pour isoler les flèches du fluide. La coupe fonctionne sans WebGL. Le trajet des tubes est schématique et le type exact de détendeur reste à confirmer.
 - **[Air](https://atelier-tambour-bosch.koroff.chatgpt.site/#air)** — la coupe animée montre la circulation dans le tambour, la récupération des peluches dans le socle, le refroidissement, la condensation de l’eau et le réchauffage. « Suivre l’air » fait parcourir la boucle à un point blanc. Le bouton 3D, disponible avec WebGL, montre les flèches sur la maquette orientable. Les essais « Sans turbine » et « Sans pompe à chaleur » isolent les rôles de chaque système. Les vitesses et le tracé des conduits sont indicatifs.
-- **Carter** — six étapes en 32 secondes. Lance la lecture ou sélectionne une étape pour l’examiner à l’arrêt. Glisse pour tourner autour du modèle et utilise « Recentrer » pour revenir à la vue guidée. Le bouton 1× active le ralenti.
+- **[Carter](https://atelier-tambour-bosch.koroff.chatgpt.site/#carter)** — six étapes en 32 secondes. Lance la lecture ou sélectionne une étape pour l’examiner à l’arrêt. Glisse pour tourner autour du modèle et utilise « Recentrer » pour revenir à la vue guidée. Le bouton 1× active le ralenti.
 - **Indices simulés** — afficher un objet, une fissure ou une trace de frottement. « Simuler un blocage de la turbine » lance l’essai côté entraînement.
-- **Fiche** — neuf vues légendées et imprimables du carter et de la turbine. Si WebGL est indisponible, la fiche donne accès à la coupe animée avec le bouton « Air et fluide ».
+- **Fiche** — neuf vues légendées et imprimables du carter et de la turbine. Sans WebGL, le catalogue reste interactif avec des vues fixes, les deux coupes animées et la fiche imprimable du carter.
 - **Courroie** — cinq étapes pour visualiser le désaccouplement virtuel. [Ouvrir cette séquence](https://atelier-tambour-bosch.koroff.chatgpt.site/#courroie).
 - **Pièces → Face** — alterner les vues Fermé, Ouvert et Mécanique en gardant le même cadrage.
-- **Diagnostic** — comparer les modes Ensemble relié, Tambour seul et Entraînement seul.
+- **[Diagnostic](https://atelier-tambour-bosch.koroff.chatgpt.site/#diagnostic)** — comparer les modes Ensemble relié, Tambour seul et Entraînement seul.
 
 ## Limites
 
